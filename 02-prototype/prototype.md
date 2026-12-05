@@ -4,7 +4,7 @@
 
 ## Prototype link
 
-_[The public share URL from your build tool.](https://claude.ai/artifact/ADVmX4vVuxZAnX2DbpJySD)_
+_[Juno PM: Prototype Concept.](https://claude.ai/artifact/ADVmX4vVuxZAnX2DbpJySD)_
 
 _____
 
