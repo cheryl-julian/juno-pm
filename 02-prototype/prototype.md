@@ -20,12 +20,12 @@ Steps:
  5. PM selects 'Answer Now' and directed to any open question(s) and enters answer(s) and selects 'Update Draft with these Answers'
  6. Juno-PM updates the spec with the answers
  7. PM selects 'Make Ready for Engineering Review' when complete with review
- 8. Juno-PM updates spec status to 'Ready for engineering review', add note in Notion the PM who completed the review and adds CTA option for the PM to return to Slack (to work on next item)
+ 8. Juno-PM updates spec status to 'Ready for engineering review', add note in Notion the PM who completed the review and adds CTA option for the PM to return to Slack
  9. PM selects 'Return to Slack'
  10. Juno-PM adds optional update for Slack thread with option to 'Post to Thread' or 'Don't Post' in Slack thread
  11. PM selects 'Post to Thread'
  12. Juno-PM posts the update in Slack thread with note which PM approved the post
- 13. Post link available to 'Open revised spec in Notion' for any visitor of the Slack channel
+ 13. Post information includes link back to Notion to 'Open revised spec in Notion' for any visitor of the Slack channel
  14. Selecting 'Open revised spec in Notion' returns the user to the spec in Notion
      
 The result is a specification document ready to bring to the meeting with engineering for a review. This replaces the PM tasks of reviewing, finding relevant existing product documentation, copying information into Notion template, converting to explicit requirements, write acceptance criteria, identify edge cases and missing information, revise documentation for engineering review and provide updates in Slack with access to the specification in Notion._
