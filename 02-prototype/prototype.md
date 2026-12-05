@@ -10,7 +10,9 @@ _____
 
 ## What it demonstrates
 
-_Slack assistant for the PM team with a CTA to create a draft specification for the issue in Notion with the RocketShip template:
+_Slack assistant for the PM team with a workflow from Slack to Notion to create a specification for the issue in Notion with the RocketShip template and document progress in Slack channel.
+
+Steps:
  1. Select CTA to have Juno-PM create a draft of the specification
  2. Juno-PM drafts the specification, display progress in Slack, at completion displays summary draft is ready with a list of open questions for the PM and CTA to approve writing the draft spec into Notion for review
  3. Select 'Review Draft in Notion'
@@ -26,6 +28,6 @@ _Slack assistant for the PM team with a CTA to create a draft specification for 
  13. Post link available to 'Open revised spec in Notion' for any visitor of the Slack channel
  14. Selecting 'Open revised spec in Notion' returns the user to the spec in Notion
      
-The result is a spec to bring to the meeting with engineering for a review. This replaces the PM task of reviewing, finding relevant existing product documentation, copying information into Notion template, converting to explicit requirements, write acceptance criteria, identify edge cases and missing information, revise documentation for engineering review and provide updates in Slack with access to the specification in Notion._
+The result is a specification document ready to bring to the meeting with engineering for a review. This replaces the PM tasks of reviewing, finding relevant existing product documentation, copying information into Notion template, converting to explicit requirements, write acceptance criteria, identify edge cases and missing information, revise documentation for engineering review and provide updates in Slack with access to the specification in Notion._
 
 _____
