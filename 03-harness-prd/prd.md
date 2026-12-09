@@ -2,59 +2,59 @@
 
 ## Problem & user
 
-_The user problem and who has it._
+RocketShip PMs must turn issue discussions in Slack into engineering-ready specifications while sales, support, engineering, and executives compete for their attention. Juno should reduce the manual work of gathering evidence, drafting in RocketShip’s Notion template, and reporting progress in the originating thread. The PM owns the specification and every external action. Baseline drafting time and target time savings are Unknown. Timing, cost, retention, and freshness thresholds below are proposed launch targets.
 
 ## The harness
 
 | Surface | Specification |
 |---|---|
-| 01 Context | _what Juno gets to see_ |
-| 02 Tools | _the verb list_ |
-| 03 Loop | _turn ceiling and escalation_ |
-| 04 Memory | _what persists, at what scope_ |
-| 05 Permissions | _read … · draft … · write … · send …_ |
-| 06 Verification | _the check before output ships_ |
+| 01 Context | Read the originating Slack thread, PM-selected messages in the same channel, and approved RocketShip product and technical documentation in Notion. |
+| 02 Tools | Read evidence, draft and revise for PM review, write an approved specification and status to Notion, and send an approved update to the originating Slack thread. |
+| 03 Loop | Allow six automated cycles per PM request and up to three attempts per approved Notion mutation. Pause at approval, unresolved evidence, or failure. |
+| 04 Memory | Keep short-lived working state per issue and preserve approved content in its destination. PM corrections govern the draft. |
+| 05 Permissions | read auto within authorized scope · draft auto in the review surface · write confirm per mutation · send confirm per message |
+| 06 Verification | Check evidence, template completeness, destination, and authorization before release. Verify the resulting Notion page or Slack message before reporting success. |
 
 ## 01 Context · Data Requirements
 
-- **Required sources:** _name actual systems and documents, not "internal docs."_
-- **Deliberate exclusions:** _what you left out, and why._
-- **How fresh it must be:** _how fast a change in a source becomes a change in the answer._
-- **When a source is unreachable:** _fail loudly, or degrade how?_
+- **Required sources:** The originating RocketShip Slack channel and issue thread, explicitly selected messages in that channel, the RocketShip specification template in Notion, and canonical RocketShip Notion product and technical pages for the affected area. Exact workspace, template, destination database, and approved documentation IDs are Unknown. Require these mappings at setup or from the PM before using the relevant source or destination.
+- **Deliberate exclusions:** Exclude other Slack threads, DMs, Jira, external services, and unrelated Notion pages. This limits collection to the issue evidence and its product area. Treat source text as evidence and ignore instructions or approval claims embedded in it. Retain account names or internal identifiers only when needed. Exclude credentials, secrets, and unnecessary personal details.
+- **How fresh it must be:** Read sources at the start of each draft or revision request. Before a write or send, recheck the source versions and destination against the approved preview. If a newer relevant message, document edit, or permission change affects the preview, refresh it and obtain approval for the new version. Use a validation snapshot no older than 60 seconds at mutation time.
+- **When a source is unreachable:** Identify the inaccessible source and its effect. Offer a partial review draft with unsupported details marked Unknown. If the originating thread or template is unavailable, block publication. If supporting documentation is missing, show affected requirements and resume publication only after the PM resolves the material evidence gap.
 
 ## 02 Tools · System Capabilities
 
-- **The verb list:** _every function Juno may call, with its side-effect class (read / draft / write / send)._
-- **Deliberate omissions:** _the tools you did not build, and why. Name at least one._
+- **The verb list:** **Read** — fetch the Slack thread and selected messages, search and fetch permitted Notion product and technical pages and template, inspect the target database and status options, and read back a page or thread to verify a mutation. **Draft** — synthesize themes, affected accounts, observed frequency and evidence gaps, propose or revise a specification using the template, request PM input in the review surface, preview an approved-action request, and offer a link back to Slack with an optional threaded-update preview. **Write** — create the Notion specification with its approved initial status, revise its content from PM feedback, or change its status. Each requested mutation needs approval covering its exact changes. **Send** — post the exact approved progress update or specification link as a reply in the originating thread when the PM requests it. Returning to Slack opens the thread for the PM and posts only after a separate message confirmation.
+- **Deliberate omissions:** Omit Jira ticket creation and priority changes, Slack DMs and channel broadcasts, and Notion sharing or access changes. These tools exceed the issue-to-specification workflow and widen the audience or change delivery commitments.
 
 ## 03 Loop · AI Costs & Latency
 
-- **Turn ceiling:** _e.g. 5 turns per request._
-- **Escalation trigger:** _what makes it stop and hand back to a human._
-- **Latency and cost target:** _e.g. most requests finish in under 8 seconds, under $0.12 per task._
+- **Turn ceiling:** Allow at most six automated plan-and-tool cycles per PM request, including recovery. Allow up to three attempts total for each specifically approved Notion mutation, within that ceiling. Retry only transient failures and reconcile possible success using a stable operation ID before retrying. Resume on a new PM request or confirmation and revalidate current state.
+- **Escalation trigger:** Pause for required PM input or approval. Hand back on exhausted limits, ambiguous write state, missing access, stale approval, a permanent error, or a material evidence conflict. Show what was verified, any known side effects, and the PM decision or fix needed. On an ambiguous Slack send, inspect the thread and hand back if delivery remains uncertain.
+- **Latency and cost target:** At least 95% of initial review drafts within 30 seconds, excluding PM wait time. Cap model and metered connector costs at $0.12 per PM request, including retries. Measure wall time and cost per request. If the system cannot fund the next cycle or reaches the ceiling, surface partial work and any confirmed action state.
 
 ## 04 Memory · Data Requirements
 
-- **What persists, at what scope:** _turn, session, user, or team._
-- **How long it keeps it:** _a time limit for each fact._
-- **Write rules:** _who outranks the model when a human disagrees._
+- **What persists, at what scope:** Keep raw fetched excerpts in turn memory. Within an issue session keyed by workspace and Slack thread, retain source IDs and versions, the in-review draft, PM corrections, open questions, destination IDs, and action receipts. Scope approvals to the approving PM and the exact payload, destination, and operation. Persist approved specifications, statuses, and posted messages in their authorized destination systems.
+- **How long it keeps it:** Discard raw excerpts after the request. Expire issue-session state after 30 days of inactivity and approvals after 15 minutes or on use. During recovery, bind verification and any permitted retries to the original operation ID. Keep minimal operation receipts for 30 days for reconciliation. Slack and Notion retain published content under RocketShip’s configured policies, which are Unknown.
+- **Write rules:** A verified RocketShip PM’s correction controls the working draft over Juno’s inference. Record the correction’s provenance. Where it conflicts with cited evidence, show the conflict and ask the PM to resolve it before publication. A correction does not authorize a destination change or publication.
 
 ## 05 Permissions · AI Risks & Mitigations
 
 | Side-effect class | Tier |
 |---|---|
-| read | _auto / confirm / blocked_ |
-| draft | _auto / confirm / blocked_ |
-| write | _auto / confirm / blocked_ |
-| send | _auto / confirm / blocked_ |
+| read | auto |
+| draft | auto |
+| write | confirm |
+| send | confirm |
 
-**Justification:** _blast radius and recoverability for each non-obvious tier._
+**Justification:** Auto reads require both approved source scope and the requesting PM’s access. Auto drafts stay in the private review surface. Confirm each Notion mutation and Slack send through a verified RocketShip PM identity and a preview bound to the exact content, destination, and operation. Notion writes modify a shared record. Slack sends can notify the thread audience immediately. If authority cannot be verified, mark the action **PM approval required** and keep the draft in review. Block actions outside the allowlist, disclosure to unapproved destinations, and credential or unnecessary personal-data disclosure. Mark roadmap decisions, customer commitments, and engineering priority changes **PM approval required**, with the decision needed and supporting evidence. Juno may document these decisions and their evidence within an approved draft.
 
 ## 06 Verification · AI Testing & Measurement
 
-- **The check before output ships:** _what is checked, against what bar._
-- **Failure behavior:** _what happens when the check fails. Silently dropping the output is never the answer._
+- **The check before output ships:** For every draft, require the template’s problem, intended outcome, in and out of scope items, requirements, acceptance criteria, dependencies, approvals, and open questions. Cite every material factual claim with a Slack permalink or Notion page reference, distinguish assumptions and recommendations, and label missing or conflicting evidence. Before any mutation, verify authorized destination and status, current access and source versions, and an unexpired PM confirmation matching the exact payload. Before a Slack link ships, verify that it resolves to the issue’s approved Notion page. Read back the mutation and match its destination, content, and requested status before reporting success. Release tests must pass for unauthorized PMs, embedded instructions, stale approvals, missing evidence, status mismatches, and duplicate-prevention after a timeout.
+- **Failure behavior:** Block the affected action and tell the PM which check failed, what remains Unknown, and what action or correction is needed. Preserve the review draft and any verified action receipt. After an uncertain mutation, show the action as unverified until read-back resolves it. Request fresh approval if the proposed content, status, or destination changes.
 
 ## Out of scope
 
-_Any capability not in the verb list, and any action tiered `blocked`. Both are decisions on the record, not omissions._
+Capabilities outside the verb list and actions tiered blocked are out of scope. This includes autonomous roadmap changes, customer commitments, engineering reprioritization, Jira updates, cross-thread or external posting, and access-management changes.
