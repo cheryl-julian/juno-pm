@@ -31,7 +31,7 @@ RocketShip PMs must turn issue discussions in Slack into engineering-ready speci
 
 - **Turn ceiling:** Allow at most six automated plan-and-tool cycles per PM request, including recovery. Allow up to three attempts total for each specifically approved Notion mutation, within that ceiling. Retry only transient failures and reconcile possible success using a stable operation ID before retrying. Resume on a new PM request or confirmation and revalidate current state.
 - **Escalation trigger:** Pause for required PM input or approval. Hand back on exhausted limits, ambiguous write state, missing access, stale approval, a permanent error, or a material evidence conflict. Show what was verified, any known side effects, and the PM decision or fix needed. On an ambiguous Slack send, inspect the thread and hand back if delivery remains uncertain.
-- **Latency and cost target:** At least 95% of initial review drafts within 30 seconds, excluding PM wait time. Cap model and metered connector costs at $0.12 per PM request, including retries. Measure wall time and cost per request. If the system cannot fund the next cycle or reaches the ceiling, surface partial work and any confirmed action state.
+- **Latency and cost target:** At least 95% of initial review drafts within 60 seconds, excluding PM wait time, and validate it against realistic Slack and Notion workloads. Cap model and metered connector costs at $0.12 per PM request, including retries. Measure wall time and cost per request. If the system cannot fund the next cycle or reaches the ceiling, surface partial work and any confirmed action state.
 
 ## 04 Memory · Data Requirements
 
